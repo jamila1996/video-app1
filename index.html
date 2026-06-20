@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎬 Free AI Video Generator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <header>
+            <h1>🎬 AI Video Generator</h1>
+            <p>Create amazing videos with AI — <strong>You pay nothing!</strong></p>
+        </header>
+
+        <!-- GENERATOR FORM -->
+        <div class="generator-box">
+            <div class="form-group">
+                <label for="prompt">📝 Describe your video</label>
+                <textarea id="prompt" rows="4" placeholder="Example: A futuristic city at night with neon lights and flying cars">A cinematic shot of a futuristic city at night with neon lights</textarea>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="model">🤖 AI Model</label>
+                    <select id="model">
+                        <option value="sora-2-pro">Sora 2 Pro (Best quality)</option>
+                        <option value="sora-2">Sora 2 (Faster)</option>
+                        <option value="google/veo-3.1">Veo 3.1</option>
+                        <option value="google/veo-3.0">Veo 3.0</option>
+                        <option value="wan-2.2-t2v">Wan 2.2</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="duration">⏱️ Duration</label>
+                    <select id="duration">
+                        <option value="4">4 seconds</option>
+                        <option value="8" selected>8 seconds</option>
+                        <option value="12">12 seconds</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="aspectRatio">📐 Aspect Ratio</label>
+                    <select id="aspectRatio">
+                        <option value="16:9">16:9 (Landscape)</option>
+                        <option value="9:16">9:16 (Portrait)</option>
+                        <option value="1:1">1:1 (Square)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="resolution">📺 Resolution</label>
+                    <select id="resolution">
+                        <option value="720p">720p</option>
+                        <option value="1080p">1080p</option>
+                    </select>
+                </div>
+            </div>
+
+            <button id="generateBtn">🎬 Generate Video</button>
+        </div>
+
+        <!-- LOADING SPINNER -->
+        <div id="loading" class="loading" style="display:none;">
+            <div class="spinner"></div>
+            <p>🎥 Generating your video... This takes 1-2 minutes</p>
+            <p class="hint">You'll be prompted to sign in to your Puter account</p>
+        </div>
+
+        <!-- STATUS MESSAGES -->
+        <div id="status" class="status"></div>
+
+        <!-- VIDEO PLAYER -->
+        <div id="videoContainer" class="video-container" style="display:none;">
+            <video id="videoPlayer" controls></video>
+            <div class="video-actions">
+                <button id="downloadBtn">⬇️ Download Video</button>
+                <button id="resetBtn">🔄 Generate Another</button>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <footer>
+            <p>💡 Powered by <a href="https://puter.com" target="_blank">Puter.js</a> — Users pay for their own video generations</p>
+        </footer>
+    </div>
+
+    <!-- Load Puter.js -->
+    <script src="https://js.puter.com/v2/"></script>
+    <script src="app.js"></script>
+</body>
+</html>
